@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192238-B297-FullwoodParzygnatStatesOverTimeSubadditivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a state $\\rho$ and a channel $\\mathcal E$ as specified below, let $E_{ij}=|i\\rangle\\langle j|$ be the input matrix units and let $I_m$ be the output identity. Define the input-first Jamiołkowski matrix and the two-time quantum state by\n$$\nJ(\\mathcal E)=\\sum_{i,j=1}^n E_{ij}\\otimes\\mathcal E(E_{ji}),\\qquad\nW_{\\rho,\\mathcal E}\n=\\tfrac12\\big[(\\rho\\otimes I_m)J(\\mathcal E)+J(\\mathcal E)(\\rho\\otimes I_m)\\big].\n$$\nFor a Hermitian matrix $X$ with eigenvalues $\\lambda_i$ counted with multiplicity, set $S(X)=-\\sum_i\\lambda_i\\log|\\lambda_i|$, with zero summands at $\\lambda_i=0$. This agrees with the von Neumann entropy on density matrices.\n\nDoes\n$$\nS(W_{\\rho,\\mathcal E})\\le S(\\rho)+S\\bigl(\\mathcal E(\\rho)\\bigr)\n$$\nhold for every such pair? Equivalently, is $I(\\mathcal E,\\rho)=S(\\rho)+S(\\mathcal E(\\rho))-S(W_{\\rho,\\mathcal E})$ always nonnegative?",
+          "title": "Fullwood–Parzygnat conjecture on entropy subadditivity for quantum states over time",
+          "value": "The inequality asks whether the proposed dynamical mutual information is always nonnegative for a finite-dimensional quantum process."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 和 $\\mathcal E$ 分别为下述初态和信道。记 $E_{ij}=|i\\rangle\\langle j|$ 为输入矩阵单位，$I_m$ 为输出空间的单位矩阵。以输入因子在前定义 Jamiołkowski 矩阵及两时刻量子跨时态\n$$\nJ(\\mathcal E)=\\sum_{i,j=1}^n E_{ij}\\otimes\\mathcal E(E_{ji}),\\qquad\nW_{\\rho,\\mathcal E}\n=\\tfrac12\\big[(\\rho\\otimes I_m)J(\\mathcal E)+J(\\mathcal E)(\\rho\\otimes I_m)\\big].\n$$\n对厄米矩阵 $X$，设 $S(X)=-\\sum_i\\lambda_i\\log|\\lambda_i|$，其中 $\\lambda_i$ 为按重数计的特征值，$\\lambda_i=0$ 的项取零。此定义在密度矩阵上与冯·诺依曼熵一致。\n\n对每个这样的 $(\\rho,\\mathcal E)$，是否都有\n$$\nS(W_{\\rho,\\mathcal E})\\le S(\\rho)+S\\bigl(\\mathcal E(\\rho)\\bigr)?\n$$\n等价地，动力学互信息 $I(\\mathcal E,\\rho)=S(\\rho)+S(\\mathcal E(\\rho))-S(W_{\\rho,\\mathcal E})$ 是否总是非负？",
+          "title": "Fullwood–Parzygnat 的量子跨时态熵次可加性猜想",
+          "value": "该不等式决定作者提出的动力学互信息在任意有限维量子过程中是否总为非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "James Fullwood",
+          "Arthur J. Parzygnat"
+        ],
+        "locator": "§3, Remark 1, final paragraph and Eq. (15). §5 states the equivalent conjecture on nonnegativity of dynamical mutual information.",
+        "path": "README.md",
+        "prior_credit": "Fullwood and Parzygnat proposed the conjecture in Remark 1 and gave its equivalent mutual-information form in §5. Fullwood and Yang later proved the single-qubit-input case for arbitrary finite output dimension in Theorem 4.1. At TrureTuring revision 5f1bb01d92f79c036c93b564d2a7931573620ef4, D5.S3.Quantum.Information.FullwoodParzygnatSubadditivityRefutation.result refutes the universal claim using the five-level Werner–Holevo channel.",
+        "revision": "3c36e35c27562b5e9a641f9c494b26b7e388e1e2",
+        "sha256": "e76b3fa01eb79d6ddef68601147b31db31651d642a0bc4748079de3fe2ec48d6"
+      },
+      "state": "preparing",
+      "target_digest": "d0201576705e8f0aaf043747878bc56546e0e2842eb5f15bc5ed0b742527eca1"
+    }
+  }
 }
