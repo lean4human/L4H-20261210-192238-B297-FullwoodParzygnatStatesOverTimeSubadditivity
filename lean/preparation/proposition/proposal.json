@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m\\ge1$ be arbitrary finite input and output dimensions.",
+      "id": "dimensions",
+      "lean_fragment": "  ∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho\\in M_n(\\mathbb C)$ be positive semidefinite with $\\operatorname{Tr}\\rho=1$.",
+      "id": "input-state",
+      "lean_fragment": "  ∀ (ρ : Matrix (Fin n) (Fin n) ℂ), ρ.PosSemidef → trace ρ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal E:M_n(\\mathbb C)\\to M_m(\\mathbb C)$ be complex linear, completely positive, and trace preserving. In these dimensions the channel may equivalently be given by an arbitrary finite family of Kraus matrices $K_k\\in M_{m\\times n}(\\mathbb C)$ with $\\sum_k K_k^\\dagger K_k=I_n$ and",
+      "id": "kraus-completeness",
+      "lean_fragment": "  ∀ (ι : Type) [Fintype ι] (K : ι → Matrix (Fin m) (Fin n) ℂ),\n    (∑ k, (K k)ᴴ * K k) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathcal E(X)=\\sum_k K_k X K_k^\\dagger$",
+      "id": "kraus-action",
+      "lean_fragment": "noncomputable def FullwoodParzygnatSubadditivity.krausMap {n m : ℕ}\n    {ι : Type} [Fintype ι] (K : ι → Matrix (Fin m) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ :=\n  ∑ k : ι, {\n    toFun X := K k * X * (K k).conjTranspose\n    map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n    map_smul' r X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n  }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a state $\\rho$ and a channel $\\mathcal E$ as specified below, let $E_{ij}=|i\\rangle\\langle j|$ be the input matrix units and let $I_m$ be the output identity. Define the input-first Jamiołkowski matrix and the two-time quantum state by\n$$\nJ(\\mathcal E)=\\sum_{i,j=1}^n E_{ij}\\otimes\\mathcal E(E_{ji}),\\qquad",
+      "id": "jamiolkowski",
+      "lean_fragment": "/-- The input-first Jamiołkowski matrix of the channel. -/\nnoncomputable def FullwoodParzygnatSubadditivity.jamio {n m : ℕ}\n    (E : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=\n  ∑ i, ∑ j, single i j 1 ⊗ₖ E (single j i 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W_{\\rho,\\mathcal E}\n=\\tfrac12\\big[(\\rho\\otimes I_m)J(\\mathcal E)+J(\\mathcal E)(\\rho\\otimes I_m)\\big].\n$$",
+      "id": "two-time-state",
+      "lean_fragment": "/-- The quantum state over time in Equation (15). -/\nnoncomputable def FullwoodParzygnatSubadditivity.pdm {n m : ℕ}\n    (ρ : Matrix (Fin n) (Fin n) ℂ)\n    (E : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=\n  (1 / 2 : ℝ) •\n    ((ρ ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)) * FullwoodParzygnatSubadditivity.jamio E +\n      FullwoodParzygnatSubadditivity.jamio E * (ρ ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Hermitian matrix $X$ with eigenvalues $\\lambda_i$ counted with multiplicity, set $S(X)=-\\sum_i\\lambda_i\\log|\\lambda_i|$, with zero summands at $\\lambda_i=0$. This agrees with the von Neumann entropy on density matrices.",
+      "id": "signed-entropy",
+      "lean_fragment": "/-- The signed spectral entropy uses Real.negMulLog on every eigenvalue. -/\nnoncomputable def FullwoodParzygnatSubadditivity.entropy {a : Type*}\n    [Fintype a] [DecidableEq a] (X : Matrix a a ℂ) : ℝ :=\n  if h : X.IsHermitian then ∑ i, Real.negMulLog (h.eigenvalues i) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\nS(W_{\\rho,\\mathcal E})\\le S(\\rho)+S\\bigl(\\mathcal E(\\rho)\\bigr)\n$$\nhold for every such pair? Equivalently, is $I(\\mathcal E,\\rho)=S(\\rho)+S(\\mathcal E(\\rho))-S(W_{\\rho,\\mathcal E})$ always nonnegative?",
+      "id": "universal-inequality",
+      "lean_fragment": "    let E := FullwoodParzygnatSubadditivity.krausMap K\n    FullwoodParzygnatSubadditivity.entropy (FullwoodParzygnatSubadditivity.pdm ρ E) ≤\n      FullwoodParzygnatSubadditivity.entropy ρ + FullwoodParzygnatSubadditivity.entropy (E ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f17884b8c874c1886df08cc22f59f1f5d7abcc69",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition formalizes the original universal claim with finite Kraus families, the input-first Jamiołkowski matrix, and signed spectral entropy. The two-time counterexample gives negative dynamical mutual information for a maximally mixed five-dimensional input.",
+      "credit": "James Fullwood and Arthur J. Parzygnat posed the conjecture in their 2023 preprint and in the 2025 Entropy article. James Fullwood and Boyu Yang proved the single-qubit input case for arbitrary finite output dimension in Theorem 4.1 of their 2026 preprint. Trureturing contributors formalized a five-dimensional Werner–Holevo counterexample to the full conjecture. https://arxiv.org/pdf/2306.01831v2#page=4 https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#FD15-entropy-27-00331 https://arxiv.org/pdf/2608.28946v1#page=10 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Quantum/Information/FullwoodParzygnatSubadditivityRefutation.lean#L226-L246",
+      "motivation": "The signed entropy assigns a real value to a two-time quantum state even when its spectrum contains negative eigenvalues. Subadditivity would guarantee that the corresponding dynamical mutual information is nonnegative for every finite-dimensional state and channel.",
+      "statement": "For a state $\\rho$ and a channel $\\mathcal E$ as specified below, let $E_{ij}=|i\\rangle\\langle j|$ be the input matrix units and let $I_m$ be the output identity. Define the input-first Jamiołkowski matrix and the two-time quantum state by\n$$\nJ(\\mathcal E)=\\sum_{i,j=1}^n E_{ij}\\otimes\\mathcal E(E_{ji}),\\qquad\nW_{\\rho,\\mathcal E}\n=\\tfrac12\\big[(\\rho\\otimes I_m)J(\\mathcal E)+J(\\mathcal E)(\\rho\\otimes I_m)\\big].\n$$\nFor a Hermitian matrix $X$ with eigenvalues $\\lambda_i$ counted with multiplicity, set $S(X)=-\\sum_i\\lambda_i\\log|\\lambda_i|$, with zero summands at $\\lambda_i=0$. This agrees with the von Neumann entropy on density matrices.\n\nDoes\n$$\nS(W_{\\rho,\\mathcal E})\\le S(\\rho)+S\\bigl(\\mathcal E(\\rho)\\bigr)\n$$\nhold for every such pair? Equivalently, is $I(\\mathcal E,\\rho)=S(\\rho)+S(\\mathcal E(\\rho))-S(W_{\\rho,\\mathcal E})$ always nonnegative?",
+      "title": "Fullwood–Parzygnat conjecture on entropy subadditivity for quantum states over time"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用有限 Kraus 族、输入在前的 Jamiołkowski 矩阵以及带符号谱熵表达原全称猜想。五维极大混合初态经 Werner–Holevo 信道演化，所得两时刻动力学互信息严格为负。",
+      "credit": "James Fullwood 和 Arthur J. Parzygnat 在 2023 年的预印本及 2025 年的《Entropy》论文中提出这一猜想。James Fullwood 和 Boyu Yang 在 2026 年预印本的定理 4.1 证明了任意有限输出维数的单量子比特输入情形。Trureturing 贡献者形式化了五维 Werner–Holevo 反例，否证一般猜想。 https://arxiv.org/pdf/2306.01831v2#page=4 https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#FD15-entropy-27-00331 https://arxiv.org/pdf/2608.28946v1#page=10 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Quantum/Information/FullwoodParzygnatSubadditivityRefutation.lean#L226-L246",
+      "motivation": "两时刻量子跨时态即使有负特征值，仍可定义实值的带符号谱熵。若次可加性成立，则每个有限维量子过程的动力学互信息均为非负。",
+      "statement": "设 $\\rho$ 和 $\\mathcal E$ 分别为下述初态和信道。记 $E_{ij}=|i\\rangle\\langle j|$ 为输入矩阵单位，$I_m$ 为输出空间的单位矩阵。以输入因子在前定义 Jamiołkowski 矩阵及两时刻量子跨时态\n$$\nJ(\\mathcal E)=\\sum_{i,j=1}^n E_{ij}\\otimes\\mathcal E(E_{ji}),\\qquad\nW_{\\rho,\\mathcal E}\n=\\tfrac12\\big[(\\rho\\otimes I_m)J(\\mathcal E)+J(\\mathcal E)(\\rho\\otimes I_m)\\big].\n$$\n对厄米矩阵 $X$，设 $S(X)=-\\sum_i\\lambda_i\\log|\\lambda_i|$，其中 $\\lambda_i$ 为按重数计的特征值，$\\lambda_i=0$ 的项取零。此定义在密度矩阵上与冯·诺依曼熵一致。\n\n对每个这样的 $(\\rho,\\mathcal E)$，是否都有\n$$\nS(W_{\\rho,\\mathcal E})\\le S(\\rho)+S\\bigl(\\mathcal E(\\rho)\\bigr)?\n$$\n等价地，动力学互信息 $I(\\mathcal E,\\rho)=S(\\rho)+S(\\mathcal E(\\rho))-S(W_{\\rho,\\mathcal E})$ 是否总是非负？",
+      "title": "Fullwood–Parzygnat 的量子跨时态熵次可加性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192238-B297-FullwoodParzygnatStatesOverTimeSubadditivity",
+  "review_scope": {
+    "boundary_cases": "Dimension one on either side gives equality. Trace-one inputs can be singular. Signed entropy applies to Hermitian matrices with negative eigenvalues and gives zero at the zero eigenvalue.",
+    "correspondence": {
+      "conclusion": "The two-time entropy is at most the sum of its two marginal entropies, equivalently the proposed dynamical mutual information is nonnegative.",
+      "correspondence": "The two marginal matrices are ρ and E(ρ) by journal §2. Every finite channel admits a finite Kraus family and every complete Kraus family gives a channel, so formalizing families preserves the universal question in both directions.",
+      "definitions": "Journal §2 specifies the Jamiołkowski matrix after Eq. (6) and the process entropy in Eq. (7). The spectral expression uses Eq. (9).",
+      "hypotheses": "The state is an arbitrary density matrix and the channel is arbitrary CPTP between the two full finite-dimensional matrix algebras.",
+      "reviewer": "site-review-4n_5dvhnAsZ0hKcr1pprG-UemQaP1TWvUIFoxZXfGQE",
+      "scope": "The full two-time conjecture on finite-dimensional matrix algebras. The Fullwood–Yang theorem specializes the input to dimension two.",
+      "source_statement": "Entropy 27(4), 331, §1 Eq. (5), §3 Remark 1 final paragraph and Eq. (15), and the equivalent conjecture at the start of §5. https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#FD15-entropy-27-00331 https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#sec5-entropy-27-00331"
+    },
+    "dependencies": "Mathlib supplies the matrix, finite-sum and real-log primitives. The Kraus representation theorem supplies the mathematical correspondence to CPTP maps. The upstream counterexample is a separately pinned solution.",
+    "domains": "Positive input and output dimensions can differ. States are trace-one positive semidefinite complex matrices and channels are complex linear CPTP maps.",
+    "nonvacuity": "Density matrices and CPTP maps exist in every pair of positive dimensions. The five-dimensional example is a complete Kraus process within those quantifiers.",
+    "preparer": "site-publication-f17884b8c874c1886df08cc22f59f1f5d7abcc69",
+    "reviewer": "site-review-4n_5dvhnAsZ0hKcr1pprG-UemQaP1TWvUIFoxZXfGQE",
+    "source_sha256": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da",
+    "target_digest": "d0201576705e8f0aaf043747878bc56546e0e2842eb5f15bc5ed0b742527eca1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "James Fullwood",
+      "Arthur J. Parzygnat"
+    ],
+    "locator": "§3, Remark 1, final paragraph and Eq. (15). §5 states the equivalent conjecture on nonnegativity of dynamical mutual information.",
+    "path": "README.md",
+    "prior_credit": "Fullwood and Parzygnat posed the conjecture in Remark One and gave its equivalent mutual-information form in Section Five. Fullwood and Yang proved the single-qubit input case for arbitrary finite output dimension in Theorem Four Point One. Trureturing contributors later formalized a refutation of the full conjecture using a five-dimensional Werner–Holevo channel.",
+    "revision": "f17884b8c874c1886df08cc22f59f1f5d7abcc69",
+    "sha256": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da"
+  },
+  "source_digest": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da",
+  "sources": {
+    "README.md": {
+      "sha256": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Kronecker ComplexOrder MatrixOrder\n\n/-- Finite Kraus sum, specialized to complex square matrix algebras.\n    Adapted from Alex Meiburg's Physlib MatrixMap.of_kraus (Apache-2.0),\n    via TrureTuring's FiniteKrausChannel. -/\nnoncomputable def FullwoodParzygnatSubadditivity.krausMap {n m : ℕ}\n    {ι : Type} [Fintype ι] (K : ι → Matrix (Fin m) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ :=\n  ∑ k : ι, {\n    toFun X := K k * X * (K k).conjTranspose\n    map_add' X Y := by rw [Matrix.mul_add, Matrix.add_mul]\n    map_smul' r X := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]\n  }\n\n/-- The input-first Jamiołkowski matrix of the channel. -/\nnoncomputable def FullwoodParzygnatSubadditivity.jamio {n m : ℕ}\n    (E : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=\n  ∑ i, ∑ j, single i j 1 ⊗ₖ E (single j i 1)\n\n/-- The quantum state over time in Equation (15). -/\nnoncomputable def FullwoodParzygnatSubadditivity.pdm {n m : ℕ}\n    (ρ : Matrix (Fin n) (Fin n) ℂ)\n    (E : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=\n  (1 / 2 : ℝ) •\n    ((ρ ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)) * FullwoodParzygnatSubadditivity.jamio E +\n      FullwoodParzygnatSubadditivity.jamio E * (ρ ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)))\n\n/-- The signed spectral entropy uses Real.negMulLog on every eigenvalue. -/\nnoncomputable def FullwoodParzygnatSubadditivity.entropy {a : Type*}\n    [Fintype a] [DecidableEq a] (X : Matrix a a ℂ) : ℝ :=\n  if h : X.IsHermitian then ∑ i, Real.negMulLog (h.eigenvalues i) else 0\n\n/-- Fullwood and Parzygnat's universal subadditivity conjecture in Remark 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →\n  ∀ (ρ : Matrix (Fin n) (Fin n) ℂ), ρ.PosSemidef → trace ρ = 1 →\n  ∀ (ι : Type) [Fintype ι] (K : ι → Matrix (Fin m) (Fin n) ℂ),\n    (∑ k, (K k)ᴴ * K k) = 1 →\n    let E := FullwoodParzygnatSubadditivity.krausMap K\n    FullwoodParzygnatSubadditivity.entropy (FullwoodParzygnatSubadditivity.pdm ρ E) ≤\n      FullwoodParzygnatSubadditivity.entropy ρ + FullwoodParzygnatSubadditivity.entropy (E ρ)\n",
+    "state": "preparing",
+    "target_digest": "d0201576705e8f0aaf043747878bc56546e0e2842eb5f15bc5ed0b742527eca1"
+  },
+  "target_id": "proposition"
+}

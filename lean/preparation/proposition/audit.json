@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included on either side. Dimensions zero are excluded.",
+      "clause": "dimensions",
+      "conclusion": "The entropy comparison applies to every state and channel of the specified sizes.",
+      "definitions": "Fin n and Fin m index the two full complex matrix algebras used in journal §2.",
+      "dependencies": "Natural numbers, Fin and complex matrices from Mathlib.",
+      "hypotheses": "Both dimensions are at least one.",
+      "nonvacuity": "For each pair of positive dimensions the replacement channel X ↦ Tr(X)σ exists for any output density matrix σ.",
+      "quantifiers": "Input and output dimensions are independently universally quantified natural numbers.",
+      "scope_and_credit": "The journal conjecture allows arbitrary finite, independently sized input and output systems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient states are included, with a pure state also allowed.",
+      "clause": "input-state",
+      "conclusion": "The entropy term for the initial state uses that same input matrix.",
+      "definitions": "Matrix.PosSemidef and trace encode positivity and normalization.",
+      "dependencies": "Mathlib positive semidefinite matrices and matrix trace.",
+      "hypotheses": "The complex input matrix is positive semidefinite and has trace one.",
+      "nonvacuity": "The maximally mixed state I_n/n exists for each positive n.",
+      "quantifiers": "Every density matrix of size n is included.",
+      "scope_and_credit": "The initial state is the journal density operator ρ_A in §2 and Remark 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A family indexed by the empty type cannot satisfy completeness for positive n. Redundant or zero Kraus terms are allowed.",
+      "clause": "kraus-completeness",
+      "conclusion": "Each family satisfying completeness represents an admissible trace-preserving channel.",
+      "definitions": "The family consists of m-by-n matrices and its adjoint products are n-by-n.",
+      "dependencies": "Finite-dimensional Kraus representation for completely positive maps and the trace-preserving completeness identity.",
+      "hypotheses": "The sum of the adjoint products equals the input identity.",
+      "nonvacuity": "The identity channel has a one-term complete Kraus representation when n=m. A replacement channel gives representations also when the dimensions differ.",
+      "quantifiers": "Every finite index type and every family of rectangular Kraus matrices on it are included.",
+      "scope_and_credit": "Journal §2 quantifies over all CPTP channels. Every such channel between the specified full matrix algebras has a finite Kraus representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map accepts singular inputs and includes representations with zero summands.",
+      "clause": "kraus-action",
+      "conclusion": "The same channel acts inside the Jamiołkowski matrix and on the initial state in the last entropy term.",
+      "definitions": "krausMap sums K_k X K_k† as a complex linear map.",
+      "dependencies": "Matrix multiplication, conjugate transpose and finite sums of linear maps. Target.lean lines 6–8 credit Alex Meiburg’s Physlib construction via Trureturing.",
+      "hypotheses": "Complete positivity follows from the Kraus form. Trace preservation follows from the completeness hypothesis in the target.",
+      "nonvacuity": "Taking the single Kraus operator I_n gives the identity action.",
+      "quantifiers": "The formula defines E(X) for every complex n-by-n matrix X and every finite Kraus family of the stated shapes.",
+      "scope_and_credit": "The finite Kraus sum is a coordinate representation of the channel used by Fullwood and Parzygnat.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the single term is the output E([1]). The off-diagonal terms for larger n use the reversed indices in the channel argument.",
+      "clause": "jamiolkowski",
+      "conclusion": "The matrix is the input-first Jamiołkowski matrix specified after journal Eq. (6).",
+      "definitions": "Matrix.single gives the matrix-unit pair E_ij and E_ji. The Kronecker product places the input factor first.",
+      "dependencies": "Matrix.single, the Kronecker product and finite sums.",
+      "hypotheses": "The same complex linear channel is applied to E_ji. Positivity of the channel implies it preserves adjoints.",
+      "nonvacuity": "For the identity channel this construction gives the swap operator.",
+      "quantifiers": "Both sums range over all input basis indices.",
+      "scope_and_credit": "The journal convention is reproduced in README lines 5–7 and 39–41, including the reversed matrix-unit indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix can have negative eigenvalues. Ordinary bipartite density-matrix positivity is unnecessary.",
+      "clause": "two-time-state",
+      "conclusion": "The matrix in the left-hand entropy is exactly the one in journal Eq. (6) and Eq. (15).",
+      "definitions": "The state is one half of the anticommutator of ρ tensor I_m and J(E).",
+      "dependencies": "The preceding Jamiołkowski definition, the output identity and real scalar multiplication by one half.",
+      "hypotheses": "The state matrix and the Jamiołkowski matrix are Hermitian. Their anticommutator is therefore Hermitian.",
+      "nonvacuity": "The identity channel and a pure qubit input give an admissible state over time with a negative eigenvalue.",
+      "quantifiers": "A two-time matrix is assigned to each admissible pair (ρ,E).",
+      "scope_and_credit": "README lines 8–10 and 42–44 encode the symmetric construction for two times.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero contributes zero. A negative eigenvalue is retained as signed, with its absolute value inside the natural logarithm.",
+      "clause": "signed-entropy",
+      "conclusion": "The definition gives the signed spectral entropy of journal Eqs. (4), (7) and (9) and agrees with von Neumann entropy on densities.",
+      "definitions": "Real.negMulLog is −λ log λ in Lean. Real.log_abs gives the paper’s −λ log |λ| for real eigenvalues.",
+      "dependencies": "Hermitian eigenvalues and Real.negMulLog in Mathlib. Upstream lines 185–204 expose the same signed spectral sum.",
+      "hypotheses": "The input and output density matrices and the two-time matrix are Hermitian, so the Hermitian branch applies to all three terms.",
+      "nonvacuity": "Both density spectra and indefinite two-time spectra occur among the allowed matrices.",
+      "quantifiers": "Every eigenvalue of a Hermitian matrix is used, with multiplicity.",
+      "scope_and_credit": "README lines 11 and 45 agree with the source functional, including its extension to negative eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n=1 then W=E(ρ) and S(ρ)=0. If m=1 then E is the trace map, W=ρ and S(E(ρ))=0. Both cases give equality.",
+      "clause": "universal-inequality",
+      "conclusion": "Lean orders the terms as S(W) ≤ S(ρ)+S(E(ρ)). Subtracting S(W) gives exactly the equivalent nonnegativity question in §5.",
+      "definitions": "The three entropy arguments are the constructed two-time matrix, the input density, and the output density.",
+      "dependencies": "The previous definitions and real order. The mutual-information wording is algebraically equivalent to the stated inequality.",
+      "hypotheses": "The positive dimensions, density assumptions and complete Kraus family from lines 40–43 are in force.",
+      "nonvacuity": "Identity channels supply admissible pairs. At n=m=5 the Werner–Holevo process violates the inequality strictly.",
+      "quantifiers": "The comparison is stated for every pair in the quantified domain.",
+      "scope_and_credit": "README lines 13–17 and 47–51 match the original universal question. Fullwood–Yang Theorem 4.1 covers n=2. The fixed Trureturing result refutes the full statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "863f021cf65667f1e5f45ff1f65f19720d35d3c603658165db68020dedd5b62a",
+  "repository": "lean4human/L4H-20261210-192238-B297-FullwoodParzygnatStatesOverTimeSubadditivity",
+  "reviewer_operation": "site-review-4n_5dvhnAsZ0hKcr1pprG-UemQaP1TWvUIFoxZXfGQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 2023 preprint arXiv:2306.01831v2 states the subadditivity conjecture in §1 p. 4. Definition 3.10 specifies the symmetric bloom and Remark 7.9 on p. 27 discusses the equivalent nonnegativity question. The 2025 journal article poses the same conjecture in the final paragraph of §3 Remark 1, near Eq. (15). Equation (5) states the inequality and the opening of §5 gives its equivalent form for dynamical mutual information for all processes. Journal §2 fixes the full finite-dimensional matrix algebras, density operators, CPTP maps, both marginals and the Hermitian two-time construction. The two-time entropy is the signed spectral sum with natural logarithms of absolute eigenvalues and zero contribution at zero. The correspondence with finite complete Kraus families preserves the universal claim in both directions. Fullwood–Yang arXiv:2608.28946v1, dated 2026-08-28, explicitly records in §6 p. 21 that general two-time subadditivity was then unknown. Theorem 4.1 on p. 10 covers single-qubit input and arbitrary finite output dimension. The fixed upstream five-dimensional Werner–Holevo process leaves the maximally mixed input invariant and establishes a strictly positive excess of the two-time entropy over the sum of the marginal entropies by log(4096/3125)/5. This admissible pair refutes the full quantified conjecture. https://arxiv.org/pdf/2306.01831v2#page=4 https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#FD15-entropy-27-00331 https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#sec5-entropy-27-00331 https://arxiv.org/pdf/2608.28946v1#page=21 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Quantum/Information/FullwoodParzygnatSubadditivityRefutation.lean#L226-L246",
+  "source_digest": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da",
+  "target_id": "proposition"
+}
