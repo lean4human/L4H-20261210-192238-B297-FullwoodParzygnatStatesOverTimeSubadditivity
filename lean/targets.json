@@ -31,9 +31,9 @@
         ],
         "locator": "§3, Remark 1, final paragraph and Eq. (15). §5 states the equivalent conjecture on nonnegativity of dynamical mutual information.",
         "path": "README.md",
-        "prior_credit": "Fullwood and Parzygnat proposed the conjecture in Remark 1 and gave its equivalent mutual-information form in §5. Fullwood and Yang later proved the single-qubit-input case for arbitrary finite output dimension in Theorem 4.1. At TrureTuring revision 5f1bb01d92f79c036c93b564d2a7931573620ef4, D5.S3.Quantum.Information.FullwoodParzygnatSubadditivityRefutation.result refutes the universal claim using the five-level Werner–Holevo channel.",
-        "revision": "3c36e35c27562b5e9a641f9c494b26b7e388e1e2",
-        "sha256": "e76b3fa01eb79d6ddef68601147b31db31651d642a0bc4748079de3fe2ec48d6"
+        "prior_credit": "Fullwood and Parzygnat posed the conjecture in Remark One and gave its equivalent mutual-information form in Section Five. Fullwood and Yang proved the single-qubit input case for arbitrary finite output dimension in Theorem Four Point One. Trureturing contributors later formalized a refutation of the full conjecture using a five-dimensional Werner–Holevo channel.",
+        "revision": "f17884b8c874c1886df08cc22f59f1f5d7abcc69",
+        "sha256": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da"
       },
       "state": "preparing",
       "target_digest": "d0201576705e8f0aaf043747878bc56546e0e2842eb5f15bc5ed0b742527eca1"
