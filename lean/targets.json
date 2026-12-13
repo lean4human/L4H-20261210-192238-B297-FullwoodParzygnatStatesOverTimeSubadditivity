@@ -24,6 +24,30 @@
           "value": "该不等式决定作者提出的动力学互信息在任意有限维量子过程中是否总为非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one on either side gives equality. Trace-one inputs can be singular. Signed entropy applies to Hermitian matrices with negative eigenvalues and gives zero at the zero eigenvalue.",
+        "correspondence": {
+          "conclusion": "The two-time entropy is at most the sum of its two marginal entropies, equivalently the proposed dynamical mutual information is nonnegative.",
+          "correspondence": "The two marginal matrices are ρ and E(ρ) by journal §2. Every finite channel admits a finite Kraus family and every complete Kraus family gives a channel, so formalizing families preserves the universal question in both directions.",
+          "definitions": "Journal §2 specifies the Jamiołkowski matrix after Eq. (6) and the process entropy in Eq. (7). The spectral expression uses Eq. (9).",
+          "hypotheses": "The state is an arbitrary density matrix and the channel is arbitrary CPTP between the two full finite-dimensional matrix algebras.",
+          "reviewer": "site-review-4n_5dvhnAsZ0hKcr1pprG-UemQaP1TWvUIFoxZXfGQE",
+          "scope": "The full two-time conjecture on finite-dimensional matrix algebras. The Fullwood–Yang theorem specializes the input to dimension two.",
+          "source_statement": "Entropy 27(4), 331, §1 Eq. (5), §3 Remark 1 final paragraph and Eq. (15), and the equivalent conjecture at the start of §5. https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#FD15-entropy-27-00331 https://pmc.ncbi.nlm.nih.gov/articles/PMC12025998/#sec5-entropy-27-00331"
+        },
+        "dependencies": "Mathlib supplies the matrix, finite-sum and real-log primitives. The Kraus representation theorem supplies the mathematical correspondence to CPTP maps. The upstream counterexample is a separately pinned solution.",
+        "domains": "Positive input and output dimensions can differ. States are trace-one positive semidefinite complex matrices and channels are complex linear CPTP maps.",
+        "evidence": {
+          "audit_sha256": "f16c607eb84ed8a899c3ba47963db9a7b0aec778f8c598c0ad18205b0edfbef4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "863f021cf65667f1e5f45ff1f65f19720d35d3c603658165db68020dedd5b62a"
+        },
+        "nonvacuity": "Density matrices and CPTP maps exist in every pair of positive dimensions. The five-dimensional example is a complete Kraus process within those quantifiers.",
+        "preparer": "site-publication-f17884b8c874c1886df08cc22f59f1f5d7abcc69",
+        "reviewer": "site-review-4n_5dvhnAsZ0hKcr1pprG-UemQaP1TWvUIFoxZXfGQE",
+        "source_sha256": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da",
+        "target_digest": "d0201576705e8f0aaf043747878bc56546e0e2842eb5f15bc5ed0b742527eca1"
+      },
       "source": {
         "authors": [
           "James Fullwood",
@@ -35,7 +59,7 @@
         "revision": "f17884b8c874c1886df08cc22f59f1f5d7abcc69",
         "sha256": "a85434fd0066a16b6c3717f908c42caf96437a783a3fd84cd244d099bae287da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0201576705e8f0aaf043747878bc56546e0e2842eb5f15bc5ed0b742527eca1"
     }
   }
